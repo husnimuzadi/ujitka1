@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Login - SMP Darut Tauhid</title>
+    <style>
+        /* --- PERUBAHAN TEMA DI SINI --- */
+        :root { 
+            --primary-green: #28a745;   /* Hijau Utama (Tombol, Focus) */
+            --dark-green: #1e7e34;      /* Hijau Gelap (Header Top Bar) */
+            --light-green-bg: #eafaf1; /* Hijau Sangat Muda (Background Halaman) */
+            --text-dark: #2c3e50;
+        }
+        /* ----------------------------- */
+        
+        * { box-sizing: border-box; }
+
+        body, html { 
+            margin: 0; 
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: var(--light-green-bg); /* Menggunakan bg hijau muda */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header Hijau */
+        .top-bar { 
+            background-color: var(--dark-green); /* Menggunakan hijau gelap */
+            width: 100%; 
+            padding: 40px 20px 100px 20px; /* Padding bawah extra untuk overlap card */
+            color: white;
+        }
+        
+        .header-content { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header-content img { 
+            height: 55px; 
+            width: auto; 
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header-text h1 { 
+            margin: 0; 
+            font-size: 1.4rem; 
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-text p { 
+            margin: 3px 0 0 0; 
+            opacity: 0.9; 
+            font-size: 0.85rem; 
+            font-weight: 300;
+        }
+
+        /* Container Login */
+        .login-container { 
+            padding: 0 20px;
+            margin-top: -60px; /* Membuat card menumpuk di atas bagian hijau */
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .login-card { 
+            background: white; 
+            width: 100%; 
+            max-width: 400px; 
+            padding: 35px 25px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Shadow sedikit dihaluskan */
+            text-align: center;
+        }
+
+        .login-card h2 { 
+            margin: 0 0 10px 0; 
+            color: var(--text-dark); 
+            font-size: 1.5rem; 
+        }
+
+        .login-card p.subtitle { 
+            color: #666; 
+            font-size: 0.9rem; 
+            margin-bottom: 30px; 
+        }
+
+        /* Form Styling */
+        .form-group { 
+            position: relative; 
+            margin-bottom: 20px; 
+            text-align: left;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-style: normal;
+            font-size: 1.1rem;
+            color: #aaa;
+        }
+
+        .form-control { 
+            width: 100%; 
+            background-color: #f9f9f9;
+            border: 1.5px solid #eee; 
+            border-radius: 10px;
+            padding: 14px 15px 14px 45px; 
+            font-size: 16px; /* Penting: 16px mencegah auto-zoom di iPhone */
+            outline: none; 
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus { 
+            border-color: var(--primary-green); /* Border focus jadi hijau */
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1); /* Glow focus hijau */
+        }
+
+        .btn-login { 
+            width: 100%; 
+            padding: 15px; 
+            background-color: var(--primary-green); /* Tombol jadi hijau */
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 10px;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        .btn-login:hover {
+            background-color: var(--dark-green); /* Hover tombol jadi hijau gelap */
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        .footer-info {
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        /* Responsif untuk layar sangat kecil */
+        @media (max-width: 360px) {
+            .header-text h1 { font-size: 1.1rem; }
+            .login-card { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="header-content">
+            <img src="logo.png" alt="Logo Kemdikbud">
+            <div class="header-text">
+                <h1>SMP Darut Tauhid</h1>
+                <p>Simulasi ANBK TKA 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Selamat Datang</h2>
+            <p class="subtitle">Silakan masukkan NISN dan Password anda untuk memulai ujian.</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <i>👤</i>
+                    <input type="text" class="form-control" placeholder="Username (NISN)" id="userIn" inputmode="numeric" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <i>🔒</i>
+                    <input type="password" class="form-control" placeholder="Password" id="passIn" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-login">MASUK</button>
+            </form>
+
+            <div class="footer-info">
+                &copy; 2026 Pusmendik - SMP Darut Tauhid
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Peserta Lengkap (Tetap sama)
+        const database = [
+            {nama: "ADILLA NINGRUM", hari: "29", bulan: "Maret", tahun: "2011", username: "0118485556", pass: "8492031*"},
+            {nama: "ADILLA ZUHROTUN NADHIVA", hari: "03", bulan: "November", tahun: "2010", username: "3107614841", pass: "5729184*"},
+            {nama: "AHMAD GIYAN ASROFI", hari: "20", bulan: "Oktober", tahun: "2010", username: "3101920131", pass: "9364027*"},
+            {nama: "ALIFA MAFAZA MAISYAROH", hari: "31", bulan: "Desember", tahun: "2010", username: "0108873769", pass: "7158302*"},
+            {nama: "DESY RISKI RAHAYU", hari: "05", bulan: "Desember", tahun: "2010", username: "0105652879", pass: "2846197*"},
+            {nama: "Earlene Jovita Adelia", hari: "03", bulan: "Desember", tahun: "2010", username: "0106514260", pass: "6039275*"},
+            {nama: "FAIQ MALIHAH", hari: "19", bulan: "Juni", tahun: "2010", username: "0105921189", pass: "9182746*"},
+            {nama: "FAIZATUN NI'AMA", hari: "25", bulan: "Februari", tahun: "2011", username: "3116121141", pass: "4528901*"},
+            {nama: "FATIMATUZ ZAHRAINI", hari: "29", bulan: "Juli", tahun: "2011", username: "0114186398", pass: "7301569*"},
+            {nama: "Firman Maulana", hari: "22", bulan: "Desember", tahun: "2010", username: "0101327882", pass: "8692413*"},
+            {nama: "GITHA NAFEEZA", hari: "31", bulan: "Oktober", tahun: "2010", username: "0101131547", pass: "5274038*"},
+            {nama: "Lailatul Azhariyyah", hari: "25", bulan: "Juni", tahun: "2010", username: "0103426574", pass: "1948372*"},
+            {nama: "LUTHFI NUR SYAH AL KHAFI", hari: "29", bulan: "Agustus", tahun: "2010", username: "0108896185", pass: "6829054*"},
+            {nama: "MAULANA ZIDAN", hari: "07", bulan: "April", tahun: "2011", username: "0115007020", pass: "3417628*"},
+            {nama: "Maywah Sherina Julyanita", hari: "10", bulan: "Juli", tahun: "2010", username: "0106566202", pass: "9054816*"},
+            {nama: "Mohammad Athoillah", hari: "03", bulan: "Juni", tahun: "2011", username: "0114426354", pass: "2736490*"},
+            {nama: "MUCHAMMAD ARDIANSYACH DANI PRAYOGA", hari: "09", bulan: "Juni", tahun: "2010", username: "0105553969", pass: "8145297*"},
+            {nama: "MUHAMMAD AMIRUL MUKMININ", hari: "20", bulan: "Desember", tahun: "2010", username: "0105680214", pass: "6902731*"},
+            {nama: "MUHAMMAD FARIS SAPUTRA", hari: "29", bulan: "September", tahun: "2010", username: "0108987235", pass: "4579182*"},
+            {nama: "MUHAMMAD HARIS MUBAROK", hari: "21", bulan: "Agustus", tahun: "2010", username: "3105638723", pass: "1287349*"},
+            {nama: "MUHAMMAD RAFA ADITYA", hari: "03", bulan: "November", tahun: "2010", username: "0115842320", pass: "7635204*"},
+            {nama: "NANDIN SEPTIANA PUTRI", hari: "13", bulan: "September", tahun: "2010", username: "0108054565", pass: "5401986*"},
+            {nama: "NIKMATUS SHOLIKHAH", hari: "16", bulan: "April", tahun: "2011", username: "0112419538", pass: "8973215*"},
+            {nama: "SAHRUL ALFAN ALAMSYAH", hari: "10", bulan: "Maret", tahun: "2011", username: "0119318830", pass: "2167093*"},
+            {nama: "SAIDATUL ALFIANA", hari: "14", bulan: "April", tahun: "2011", username: "0113609663", pass: "4758620*"},
+            {nama: "SHASKIA SHIROH VITA SANIA", hari: "22", bulan: "Februari", tahun: "2011", username: "0111821831", pass: "3095487*"},
+            {nama: "SYARIFUN NURIL ALVIN", hari: "21", bulan: "Agustus", tahun: "2010", username: "0103454365", pass: "6821475*"},
+            {nama: "TALITHA IFTINAH SAFI", hari: "05", bulan: "Januari", tahun: "2011", username: "0111283529", pass: "9518362*"},
+            {nama: "TANIA AZAZIA FITRIANI", hari: "12", bulan: "September", tahun: "2010", username: "3107751486", pass: "7042938*"}
+        ];
+
+        // Menangani submit form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+            cekLogin();
+        });
+
+        function cekLogin() {
+            const u = document.getElementById('userIn').value.trim();
+            const p = document.getElementById('passIn').value.trim();
+            
+            if (u === "" || p === "") {
+                alert("Harap isi Username dan Password!");
+                return;
+            }
+
+            // Cari user di database
+            const user = database.find(d => d.username === u && d.pass === p);
+            
+            if(user) {
+                // Simpan data ke sessionStorage agar bisa diakses di halaman berikutnya
+                sessionStorage.setItem("user_login", JSON.stringify(user));
+                // Pindah ke halaman data diri (pastikan file ini ada)
+                window.location.href = "datadiri.html";
+            } else { 
+                alert("Username atau Password Salah! Periksa kembali NISN dan kode akses Anda."); 
+            }
+        }
+    </script>
+</body>
+</html>
